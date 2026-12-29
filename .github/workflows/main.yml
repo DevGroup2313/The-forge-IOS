@@ -75,7 +75,7 @@ jobs:
         working-directory: iphone-ipad
     steps:
       - name: Get the project
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, runs on Node.js 24
+        uses: actions/checkout@v5
 
       - name: Find the Xcode project
         working-directory: .
@@ -121,7 +121,7 @@ jobs:
 
       - name: Keep the build log, pass or fail
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        uses: actions/upload-artifact@v6
         with:
           name: ios-build-log
           path: ${{ runner.temp }}/build-log.txt
@@ -142,7 +142,7 @@ jobs:
       # Kept with the run BEFORE anything else is tried, so the IPA can always
       # be downloaded from the run's page ("Artifacts") once it is built.
       - name: Keep the IPA with this run
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        uses: actions/upload-artifact@v6
         with:
           name: the-forge-ipa
           path: ${{ runner.temp }}/out/TheForge.ipa
@@ -176,6 +176,18 @@ jobs:
           done
           if [ "$OK" != 1 ]; then echo "GitHub did not accept the IPA after four tries. Run the workflow again later."; echo "$HINT"; exit 1; fi
           gh release edit "$TAG" --notes "$NOTES" || true
+          # 28 December 2026: the release's name carries the build and the day, and the first build of each day publishes it again (a draft
+          # for a moment), marked the latest, so GitHub shows the newest build and its day on the Releases page and the front page, not the
+          # day it was first made (the owner, of Ingenium's release, which read so: "the Ingenium new builds are still not on GitHub").
+          R="${GH_REPO:-$GITHUB_REPOSITORY}"
+          DAY="$(( 10#$(date -u +%d) )) $(LC_ALL=C date -u +%B) $(date -u +%Y)"
+          gh release edit "$TAG" --title "The Forge${PASS:+ $PASS} for iPhone and iPad (${DAY})" || true
+          RID=$(gh api "repos/$R/releases/tags/$TAG" --jq .id)
+          PUB=$(gh api "repos/$R/releases/tags/$TAG" --jq .published_at)
+          if [ "${PUB:0:10}" != "$(date -u +%Y-%m-%d)" ] && gh api -X PATCH "repos/$R/releases/$RID" -F draft=true > /dev/null; then
+            for i in 1 2 3 4 5 6; do gh api -X PATCH "repos/$R/releases/$RID" -F draft=false -f make_latest=true > /dev/null && break; sleep $((i * 5)); done
+          fi
+          gh api "repos/$R/releases/tags/$TAG" --jq '"\(.name), published \(.published_at)"' || { echo "::error::the release $TAG was left as a draft: open it on the Releases page and press Publish release"; exit 1; }
           echo "### Published TheForge.ipa (build ${PASS})" >> "$GITHUB_STEP_SUMMARY"
           echo "https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}" >> "$GITHUB_STEP_SUMMARY"
 
@@ -325,7 +337,7 @@ jobs:
       - name: Keep the photographs with this run
         if: ${{ always() && github.event_name == 'workflow_dispatch' && (inputs.simulator_check || inputs.ipad_photo) }}
         continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        uses: actions/upload-artifact@v6
         with:
           name: simulator-photographs
           path: ${{ runner.temp }}/shots
