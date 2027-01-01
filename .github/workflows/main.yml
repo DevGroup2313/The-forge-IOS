@@ -102,6 +102,10 @@ jobs:
       - name: Build the app (unsigned)
         run: |
           test -f "TheForge/www/the_forge.html" || { echo "::error::$APP_FOLDER/TheForge/www/the_forge.html is missing. Upload the folder $APP_FOLDER again."; exit 1; }
+          # 678: the apps the Forge carries are beside the page in www, in pieces where long (forge_parts.py); each is made whole
+          # there, every piece checked by its length and fingerprint, and the app serves them from its bundle
+          python3 forge_parts.py whole TheForge/www
+          python3 forge_parts.py check TheForge/www/the_forge.html TheForge/www
           SDKS="iphoneos"
           if [ "$WANT_SIM" = "true" ]; then SDKS="iphoneos iphonesimulator"; fi
           for SDK in $SDKS; do
@@ -132,6 +136,7 @@ jobs:
           APP="$RUNNER_TEMP/build-iphoneos/Release-iphoneos/TheForge.app"
           test -f "$APP/www/the_forge.html" || { echo "::error::The built app holds no www/the_forge.html."; exit 1; }
           cmp -s "$APP/www/the_forge.html" "TheForge/www/the_forge.html" || { echo "::error::The app inside the IPA is not the file the_forge.html that was uploaded."; exit 1; }
+          python3 forge_parts.py check "$APP/www/the_forge.html" "$APP/www" || { echo "::error::The apps the Forge carries are not whole beside the page inside the app."; exit 1; }
           rm -rf "$RUNNER_TEMP/ipa" "$RUNNER_TEMP/out"; mkdir -p "$RUNNER_TEMP/ipa/Payload" "$RUNNER_TEMP/out"
           cp -R "$APP" "$RUNNER_TEMP/ipa/Payload/"
           (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/out/TheForge.ipa" Payload)
