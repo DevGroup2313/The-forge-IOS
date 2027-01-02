@@ -6,6 +6,6 @@ Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 NO LICENCE IS GRANTED.
 
 Fingerprints (SHA-256). A copy whose fingerprint differs is not the owner's release (LICENCE.txt):
-  c2648bb8e809c2cf3a3052f1c7d89947a006cf1abbe5eb5ec33b2a5f80c4b412  TheForge/www/the_forge.html (33099306 bytes)
-  75b9a0611a0f9c5db5a1b141a0eb598710001be36496281ff53d3067a43bf17b  TheForge/www/parts.json (2005 bytes)
+  ac4c3db2a3ace42eefcbc5abd92ce0d14a606899d47e6e38d9085672cb4d436c  TheForge/www/the_forge.html (33099769 bytes)
+  9bf0e0332f4a05029527696fa2d40aba8fc41592008083acffa47ea9c0e52577  TheForge/www/parts.json (2005 bytes)
   e96982a9b043f519b11fa4847930e4269e3ebe6d379eefed9438a4ef9a2a66e5  TheForge/www/the_offline_project/op_files.json (14898 bytes)
