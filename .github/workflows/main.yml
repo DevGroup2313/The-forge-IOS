@@ -151,7 +151,7 @@ jobs:
       - name: Keep the IPA with this run
         uses: actions/upload-artifact@v6
         with:
-          name: the-forge-ipa
+          name: the-forge-iphone-ipad   # the app's name and the device, as on its other builds (the rule "Every app downloads the same way")
           path: ${{ runner.temp }}/out/TheForge.ipa
           if-no-files-found: error
 
