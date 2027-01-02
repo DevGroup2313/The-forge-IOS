@@ -106,6 +106,8 @@ jobs:
           # there, every piece checked by its length and fingerprint, and the app serves them from its bundle
           python3 forge_parts.py whole TheForge/www
           python3 forge_parts.py check TheForge/www/the_forge.html TheForge/www
+          # 679: The Offline Project, carried whole in www (her word: "Carry it whole"), every file checked
+          python3 check_op.py TheForge/www/the_offline_project
           SDKS="iphoneos"
           if [ "$WANT_SIM" = "true" ]; then SDKS="iphoneos iphonesimulator"; fi
           for SDK in $SDKS; do
