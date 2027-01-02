@@ -1,11 +1,11 @@
 The Forge
 Build: 2027-01-02
-Pass: 680
-Stamp: 9t12
+Pass: 681
+Stamp: 9t13
 Copyright (c) 2026 Yannie D. Forest. All rights reserved.
 NO LICENCE IS GRANTED.
 
 Fingerprints (SHA-256). A copy whose fingerprint differs is not the owner's release (LICENCE.txt):
-  257a911023c672b863586678ffffbf9ef8390ace927bf8bbb3c6a913bb082876  TheForge/www/the_forge.html (33099836 bytes)
-  1c9e8fd16b7b5f67869b91f7d32434d7d25f19ae5ceb817c8fc9b722c54ebf78  TheForge/www/parts.json (2005 bytes)
-  e96982a9b043f519b11fa4847930e4269e3ebe6d379eefed9438a4ef9a2a66e5  TheForge/www/the_offline_project/op_files.json (14898 bytes)
+  0cb91068a7dc0d5dc4330cb827187ac721905c5548bf3708a6db62b2855f9b7d  TheForge/www/the_forge.html (33101668 bytes)
+  da07fd274655c81d7bd3e748b3b6cd20518dccd4e28ee5025cf902e1189b0d1d  TheForge/www/parts.json (2005 bytes)
+  92a1e378de7e7f73e94c29bb26bf18afbe462e917a168daa52cd3b7b7dcfdce5  TheForge/www/the_offline_project/op_files.json (15647 bytes)
