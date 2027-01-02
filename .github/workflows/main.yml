@@ -42,7 +42,7 @@ on:
       - 'iphone-ipad/**'
       - '!iphone-ipad/README.txt'
       - '!iphone-ipad/LICENCE.txt'
-      - '.github/workflows/build-ipa.yml'
+      - '.github/workflows/main.yml'   # this workflow's own file (it named build-ipa.yml, a file this repository does not have)
   workflow_dispatch:
     inputs:
       simulator_check:
